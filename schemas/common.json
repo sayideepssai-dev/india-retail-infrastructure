@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:iri:schemas:common:v0.1",
+  "title": "Project 700 common definitions",
+  "description": "Shared types, vocabularies and evidence definitions for entity, relationship and dataset schemas.",
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "A non-blank string."
+    },
+    "iso_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "An ISO 8601 calendar date in YYYY-MM-DD format."
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["verified", "reported", "unverified", "disputed", "historical"],
+      "description": "Evidence or record confidence status. See docs/data-standards.md."
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "official_registry",
+        "official_document",
+        "official_website",
+        "trade_directory",
+        "news_report",
+        "research_publication",
+        "field_survey",
+        "secondary_dataset",
+        "other"
+      ],
+      "description": "Nature of the underlying source."
+    },
+    "indian_state": {
+      "type": "string",
+      "enum": [
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chhattisgarh",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal",
+        "Andaman and Nicobar Islands",
+        "Chandigarh",
+        "Dadra and Nagar Haveli and Daman and Diu",
+        "Delhi",
+        "Jammu and Kashmir",
+        "Ladakh",
+        "Lakshadweep",
+        "Puducherry"
+      ],
+      "description": "Official English name of an Indian state or union territory. Omit for entities with no single state."
+    },
+    "iri_entity_id": {
+      "type": "string",
+      "pattern": "^iri:[a-z][a-z0-9_]*:[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+      "description": "Unique project entity identifier, e.g. iri:fpo:MH-000001."
+    },
+    "iri_relationship_id": {
+      "type": "string",
+      "pattern": "^iri:rel:[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+      "description": "Unique project relationship identifier, e.g. iri:rel:000001."
+    },
+    "iri_evidence_id": {
+      "type": "string",
+      "pattern": "^iri:ev:[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+      "description": "Unique standalone evidence identifier, e.g. iri:ev:TEST-0001."
+    },
+    "evidence_ref_array": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/iri_evidence_id" },
+      "description": "References to standalone evidence records stored in data/evidence/."
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "Public HTTP(S) URL of the source document or landing page."
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": { "$ref": "#/$defs/non_empty_string" },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "verified": {
+          "type": "boolean",
+          "description": "True only when the location has been checked against an authoritative source."
+        }
+      },
+      "required": ["verified"],
+      "dependentRequired": {
+        "latitude": ["longitude"],
+        "longitude": ["latitude"]
+      },
+      "description": "Optional verified location. Coordinates require verified: true."
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/iri_evidence_id",
+          "description": "Optional identifier of a standalone evidence record; required for records in data/evidence/."
+        },
+        "source_title": {
+          "$ref": "#/$defs/non_empty_string",
+          "description": "Title of the source document or dataset."
+        },
+        "source_url": { "$ref": "#/$defs/source_url" },
+        "publishing_organisation": {
+          "$ref": "#/$defs/non_empty_string",
+          "description": "Organisation that published the source."
+        },
+        "publication_date": { "$ref": "#/$defs/iso_date" },
+        "retrieval_date": {
+          "$ref": "#/$defs/iso_date",
+          "description": "Date the source was consulted."
+        },
+        "evidence_type": { "$ref": "#/$defs/evidence_type" },
+        "verification_status": { "$ref": "#/$defs/verification_status" },
+        "notes": {
+          "$ref": "#/$defs/non_empty_string",
+          "description": "Optional context, caveats or exact page/entry reference."
+        }
+      },
+      "required": [
+        "source_title",
+        "source_url",
+        "publishing_organisation",
+        "retrieval_date",
+        "evidence_type",
+        "verification_status"
+      ],
+      "description": "A single provenance record supporting a factual claim."
+    },
+    "evidence_array": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/evidence" },
+      "description": "One or more provenance records supporting a factual record."
+    },
+    "source_array": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence" },
+      "description": "Dataset-level provenance records."
+    }
+  }
+}

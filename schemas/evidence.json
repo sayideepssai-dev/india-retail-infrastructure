@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:iri:schemas:evidence:v0.1",
+  "title": "Project 700 standalone evidence record",
+  "description": "A reusable, uniquely identified provenance record stored in data/evidence/ and referenced by entities or relationships.",
+  "allOf": [
+    { "$ref": "urn:iri:schemas:common:v0.1#/$defs/evidence" },
+    {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "source_title",
+        "source_url",
+        "publishing_organisation",
+        "retrieval_date",
+        "evidence_type",
+        "verification_status"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "india-retail-infrastructure"
+version = "0.1.0"
+description = "Open, evidence-based data infrastructure for India's retail, agriculture supply chains and commercial institutions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Project 700 Contributors" }]
+keywords = ["india", "retail", "agriculture", "fpo", "apmc", "supply-chain", "open-data"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+]
+dependencies = [
+    "jsonschema>=4.20,<5",
+    "referencing>=0.30,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/sayideepssai-dev/india-retail-infrastructure"
+Repository = "https://github.com/sayideepssai-dev/india-retail-infrastructure"
+Issues = "https://github.com/sayideepssai-dev/india-retail-infrastructure/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+]
+
+[project.scripts]
+iri = "iri.cli:main"
+india-retail-infrastructure = "iri.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/india-retail-infrastructure/schemas" = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

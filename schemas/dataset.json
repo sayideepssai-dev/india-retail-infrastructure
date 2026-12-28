@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:iri:schemas:dataset:v0.1",
+  "title": "Project 700 dataset file",
+  "description": "Wrapper for a collection of entity, relationship or evidence records with dataset-level provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "description": "Version of the project data standard used by this file."
+    },
+    "dataset_type": {
+      "type": "string",
+      "enum": ["entities", "relationships", "evidence"]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string" },
+        "description": { "type": "string" },
+        "publisher": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string" },
+        "retrieved_on": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/iso_date" },
+        "sources": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/source_array" }
+      },
+      "required": ["title", "retrieved_on", "sources"]
+    },
+    "records": {
+      "type": "array"
+    }
+  },
+  "required": ["schema_version", "dataset_type", "metadata", "records"],
+  "allOf": [
+    {
+      "if": { "properties": { "dataset_type": { "const": "entities" } } },
+      "then": {
+        "properties": {
+          "records": {
+            "items": { "$ref": "urn:iri:schemas:entity:v0.1" }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "dataset_type": { "const": "relationships" } } },
+      "then": {
+        "properties": {
+          "records": {
+            "items": { "$ref": "urn:iri:schemas:relationship:v0.1" }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "dataset_type": { "const": "evidence" } } },
+      "then": {
+        "properties": {
+          "records": {
+            "items": { "$ref": "urn:iri:schemas:evidence:v0.1" }
+          }
+        }
+      }
+    }
+  ]
+}

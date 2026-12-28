@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:iri:schemas:entity:v0.1",
+  "title": "Project 700 entity record",
+  "description": "A single institution or physical node in India's retail and agriculture supply-chain infrastructure.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/iri_entity_id" },
+    "name": {
+      "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string",
+      "description": "Official or commonly used name."
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "fpo",
+        "apmc",
+        "mandi",
+        "cooperative",
+        "manufacturer",
+        "brand",
+        "distributor",
+        "wholesaler",
+        "retailer",
+        "warehouse",
+        "logistics_provider",
+        "institutional_buyer"
+      ],
+      "description": "Category of the entity. See docs/data-standards.md."
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string" },
+      "uniqueItems": true
+    },
+    "state": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/indian_state" },
+    "district": {
+      "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string",
+      "description": "District as officially named; only when verified."
+    },
+    "location": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/location" },
+    "registration_identifier": {
+      "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string",
+      "description": "Official registration number (for example CIN, FPO registration or APMC notification). Never invent one."
+    },
+    "registration_authority": {
+      "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string"
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "description": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string" },
+      "uniqueItems": true
+    },
+    "attributes": {
+      "type": "object",
+      "description": "Optional type-specific or state-specific extension fields, such as commodity scope or market hours.",
+      "additionalProperties": true
+    },
+    "verification_status": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/verification_status" },
+    "date_last_verified": {
+      "$ref": "urn:iri:schemas:common:v0.1#/$defs/iso_date",
+      "description": "Date this record was last checked against its sources; cannot be in the future."
+    },
+    "evidence": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/evidence_array" },
+    "evidence_refs": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/evidence_ref_array" }
+  },
+  "required": ["id", "name", "entity_type", "verification_status", "evidence"],
+  "dependentRequired": {
+    "registration_identifier": ["registration_authority"],
+    "registration_authority": ["registration_identifier"]
+  }
+}

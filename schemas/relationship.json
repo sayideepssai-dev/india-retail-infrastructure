@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:iri:schemas:relationship:v0.1",
+  "title": "Project 700 commercial relationship record",
+  "description": "A directed commercial relationship between two registered project entities.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/iri_relationship_id" },
+    "relationship_type": {
+      "type": "string",
+      "enum": [
+        "supplies",
+        "purchases_from",
+        "distributes_for",
+        "manufactures_for",
+        "stores_for",
+        "transports_for",
+        "procures_from"
+      ],
+      "description": "Directed relationship: source_entity_id performs this verb toward target_entity_id."
+    },
+    "source_entity_id": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/iri_entity_id" },
+    "target_entity_id": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/iri_entity_id" },
+    "product_or_category": {
+      "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string",
+      "description": "Optional goods or category covered by the relationship."
+    },
+    "start_date": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/iso_date" },
+    "end_date": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/iso_date" },
+    "notes": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/non_empty_string" },
+      "uniqueItems": true
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Optional extension fields for future domain-specific details."
+    },
+    "verification_status": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/verification_status" },
+    "date_last_verified": {
+      "$ref": "urn:iri:schemas:common:v0.1#/$defs/iso_date",
+      "description": "Date this record was last checked against its sources; cannot be in the future."
+    },
+    "evidence": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/evidence_array" },
+    "evidence_refs": { "$ref": "urn:iri:schemas:common:v0.1#/$defs/evidence_ref_array" }
+  },
+  "required": [
+    "id",
+    "relationship_type",
+    "source_entity_id",
+    "target_entity_id",
+    "verification_status",
+    "evidence"
+  ]
+}
