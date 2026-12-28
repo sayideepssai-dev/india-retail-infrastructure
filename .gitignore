@@ -25,3 +25,9 @@ Thumbs.db
 .env.*
 *.pem
 *.key
+
+# Temporary research extracts - never publish
+data/working/
+
+# Private local research files - never publish
+local-research/
